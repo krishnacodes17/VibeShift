@@ -18,9 +18,10 @@ const registerUsercontroller = async (req,res)=>{
         })
 
     } catch (error) {
+        const message = error?.message || "An error occurred";
         res.status(400).json({
             success:false,
-            message:error.message
+            message: message
         })
     }
 }

@@ -1,13 +1,16 @@
 const User = require("../models/user.model")
 const bcryptjs = require("bcryptjs");
 const { generateToken } = require("./token");
+const { validateRegister } = require("../validations/auth.validation");
 
 const registerUserService = async (data)=>{
-    const {name ,email , password } = data;
-
-    if(!email || !password || !name ){
-        throw new Error("all filed is reduired")
+    // Validate input using Zod
+    const validation = validateRegister(data);
+    if (!validation.success) {
+        throw new Error(validation.error);
     }
+
+    const { name, email, password } = validation.data;
 
     const  existUser = await User.findOne({
         email
