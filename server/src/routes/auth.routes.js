@@ -7,7 +7,7 @@ const { registerUsercontroller, loginUserController } = require("../controllers/
 
 
 authRouter.post("/register", validators.registerUserValidation ,registerUsercontroller)
-authRouter.post("/login",loginUserController)
+authRouter.post("/login", validators.loginUserValidation ,loginUserController)
 
 
 

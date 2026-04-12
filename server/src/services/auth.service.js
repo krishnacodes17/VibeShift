@@ -28,6 +28,7 @@ const registerUserService = async (data)=>{
     await user.save()
 
     return{
+        username: user.username,
         id:user._id,
         email:user.email,
         token:token
@@ -56,7 +57,8 @@ const loginUserService = async (data)=>{
     return {
         token:token,
         id:user._id,
-        email:user.email
+        email:user.email,
+        username:user.username
     }
 }
 

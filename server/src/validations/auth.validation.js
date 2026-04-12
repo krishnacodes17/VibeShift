@@ -32,6 +32,22 @@ const registerUserValidation = [
 ] 
 
 
+const loginUserValidation = [
+    body("email")
+    .isEmail()
+    .withMessage("Invalid email address")
+    .normalizeEmail(),
+
+    body("password")
+    .notEmpty()
+    .withMessage("password is required")
+    .isLength({min:6})
+    .withMessage("password length must be at least 6 character"),
+
+    responseWithValidationError
+]
+
 module.exports ={
-    registerUserValidation
+    registerUserValidation,
+    loginUserValidation
 }
