@@ -1,21 +1,15 @@
 const User = require("../models/user.model")
 const bcryptjs = require("bcryptjs");
 const { generateToken } = require("./token");
-const { validateRegister } = require("../validations/auth.validation");
 
 const registerUserService = async (data)=>{
-    // Validate input using Zod
-    const validation = validateRegister(data);
-    if (!validation.success) {
-        throw new Error(validation.error);
-    }
 
-    const { name, email, password } = validation.data;
+
+    const { username, email, password } = data;
 
     const  existUser = await User.findOne({
         email
-    })
-
+    }) 
 
     if(existUser){
         throw new Error("user already exists")
@@ -23,9 +17,8 @@ const registerUserService = async (data)=>{
 
     const hashedPassword = await bcryptjs.hash(password,10)
 
-
     const user = await new User({
-        name,
+        username,
         email,
         password:hashedPassword
     })
@@ -42,8 +35,36 @@ const registerUserService = async (data)=>{
 
 }
 
+const loginUserService = async (data)=>{
+
+    const {email , password} = data
+
+    const user = await User.findOne({email})
+
+    if(!user){
+        throw new Error("User not exists")
+    }
+
+    const decode = await bcryptjs.compare(password , user.password)
+
+    if(!decode){
+        throw new Error("invalid Password")
+    }
+
+    const token = await generateToken(user._id)
+
+    return {
+        token:token,
+        id:user._id,
+        email:user.email
+    }
+}
+
+
+
 
 
 module.exports = {
-    registerUserService
+    registerUserService,
+    loginUserService
 }

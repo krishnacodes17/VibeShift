@@ -1,12 +1,13 @@
 const express = require("express")
 const authRouter = express.Router()
+const validators = require("../validations/auth.validation")
 
 
+const { registerUsercontroller, loginUserController } = require("../controllers/auth.controller")
 
-const { registerUsercontroller } = require("../controllers/auth.controller")
 
-
-authRouter.post("/register",registerUsercontroller)
+authRouter.post("/register", validators.registerUserValidation ,registerUsercontroller)
+authRouter.post("/login",loginUserController)
 
 
 
