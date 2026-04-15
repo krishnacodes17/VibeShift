@@ -9,7 +9,9 @@ const moodSchema = new mongoose.Schema({
     mood:{
         type:String,
         enum:["happy", "sad", "angry","calm"],
-        required:true
+        required:true,
+        index:true,
+        lowercase:true
     }
 
 

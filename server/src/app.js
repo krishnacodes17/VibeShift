@@ -11,10 +11,11 @@ app.use(cookieParser())
 
 const authRoutes = require("./routes/auth.routes")
 const moodRouter = require("./routes/mood.routes")
-
+const musicRouter = require("./routes/music.routes")
 
 app.use("/api/auth",authRoutes) 
 app.use("/api/mood",moodRouter)
+app.use("/api/music",musicRouter )
 
 
 
